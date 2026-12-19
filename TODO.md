@@ -23,3 +23,11 @@ release.yml でクライアントを Windows / macOS / Linux 向けにビルド�
   境目で `("", nil)` に揃える（ikkyoku の `_cmd/ikkyoku/dialog.go` と同じ形）
 - [ ] `_cmd/prokishi-server/frontend` の `npm audit` が high を含む脆弱性を出す（2026-12-13。`nanoid`・`postcss`・`source-map-js`・`undici`・
   `@vitest/mocker` など。開発・テスト側のもの）。`npm audit fix` で上がるかを見て、上げたら `npm run build` と `npm test` を通す
+
+## CI（GitHub Actions）
+
+- [ ] `.github/variables` の `GO_VERSION=1.26.1` がほかのアプリ（`1.27.0`）とずれている（2026-12-19）。
+  wails3 スキルでは CI の Go はローカルの `go version` に合わせ、go.mod の `go` 行とは別に持つ。go.mod は 1.26.1 のままで、CI の版だけ上げるかを決める
+- [ ] variables で Go・Wails・Node を持つ形（Load variables・`${{ env.* }}`）は features にしか無い。
+  main はまだ Go `'1.25'` の直書き・`wails3@latest`。features を main に入れる
+- [ ] `.github/variables` の `NODE_VERSION=22` を上げる。Node は特に理由が無ければ最新の LTS にする（2026-12-19 時点で 26。22 にした理由はコミットにも workflow にも見当たらない）
