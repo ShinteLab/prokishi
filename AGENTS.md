@@ -171,7 +171,7 @@ JSX で使うための型は `src/shogi-board.d.ts`、登録は `App.tsx` の副
 CSVQ（CSV ファイルに対する SQL）。置き場所は `GetRunDir` の下の `db/`
 （開発モードはカレントディレクトリ、リリースモードは実行ファイルのディレクトリ）。
 
-- `engines.csv` — 列: `id`, `path`, `created_date`, `name`
+- `engines.csv` — 列: `id`, `path`, `created_date`, `updated_date`, `name`
 - `codes.csv` — 列: `code`, `created_date`, `updated_date`, `disabled`, `name`
 
 起動時に `migrateCSVColumn()` が移行する。足りない列があれば末尾に追加する。
@@ -194,7 +194,7 @@ logLevel = "warn"
 
 ### Wails3 の注意点
 
-- Wails3 は v3.0.0-beta.3（`_cmd/prokishi-server/go.mod`）。CI の CLI・Go・Node の版は `.github/variables` で揃える
+- Wails3 は v3.0.0（`_cmd/prokishi-server/go.mod`。フロントの `@wailsio/runtime` も 3.0.0 に `--save-exact` で固定。`latest` に戻さない）。CI の CLI・Go・Node の版は `.github/variables` で揃える
   （go.mod を上げたらこちらも上げる。`prokishi-release` 参照）。手元の `wails3` CLI とは版が
   ずれていることがあるので、bindings などの生成物を作り直すときは注意する（ルートの `AGENTS.md` 参照）。
 - Taskfile.yml は名前空間形式（includes: common, windows, darwin, linux）。
